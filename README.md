@@ -1,7 +1,7 @@
-# 💬 Real-Time Group Chat Application
+# 💬 Real-Time Group Chat Application with Video Calling
 
 A modern **real-time group chat application** built using **React, Node.js, Express, and Socket.io**.
-Users can join the chat room, send messages instantly, share images, upload files, and capture photos using their webcam.
+Users can join the chat room, send messages instantly, share images, upload files, capture photos using their webcam, and even make **video calls**.
 
 ---
 
@@ -15,6 +15,7 @@ Users can join the chat room, send messages instantly, share images, upload file
 * 📱 **Responsive UI** – Works on desktop and mobile devices
 * 🟢 **Live User Count** – Displays number of users online
 * 💬 **Message Bubbles UI** – Clean chat interface
+* 🎥 **Video Calling** – Make real-time video calls with other users
 
 ---
 
@@ -28,67 +29,48 @@ Users can join the chat room, send messages instantly, share images, upload file
 * React Icons
 * React Webcam
 * CSS
+* WebRTC (for video calling)
 
 ### Backend
 
 * Node.js
 * Express
 * Socket.io
+* Peer.js / WebRTC (for video signaling)
 
 ---
 
-## 📂 Project Structure
-
-```
-group_chat_application
-│
-├── frontend
-│   ├── src
-│   │ |--pages
-        ├── Chat.js
-│   │   ├── Join.js
-│   │   ├── chat.css
-│   │   └── Join.css
-│   └── package.json
-│
-├── backend
-│   ├── server.js
-│   └── package.json
-│
-└── README.md
-```
 
 ---
 
 ## ⚙️ Installation
 
 ### 1️⃣ Clone the Repository
+git clone https://github.com/AkashBabuYash/groupchatapplication.git
 
-```
-git clone https://github.com/AkashBabuYash/group_chat_application.git
-cd group_chat_application
-```
+cd groupchatapplication
+
 
 ---
 
 ### 2️⃣ Install Backend Dependencies
 
-```
+
 cd backend
 npm install
-```
+
 
 Start the server:
 
-```
+
 npm start
-```
+
 
 Backend runs on:
 
-```
+
 http://localhost:5000
-```
+
 
 ---
 
@@ -96,17 +78,17 @@ http://localhost:5000
 
 Open another terminal:
 
-```
+
 cd frontend
 npm install
 npm start
-```
+
 
 Frontend runs on:
 
-```
+
 http://localhost:3000
-```
+
 
 ---
 
@@ -116,7 +98,8 @@ http://localhost:3000
 2. User joins the **group chat room**.
 3. Messages are sent through **Socket.io**.
 4. Files, images, and webcam captures are converted to **Base64** and shared in the chat.
-5. The server broadcasts messages to **all connected users**.
+5. Users can **initiate video calls** using WebRTC or Peer.js.
+6. The server broadcasts messages and video call signaling to **all connected users**.
 
 ---
 
@@ -124,12 +107,8 @@ http://localhost:3000
 
 Add screenshots here for better presentation.
 
-Example:
 
-```
-screenshots/join_page.png
-screenshots/chat_interface.png
-```
+
 
 ---
 
@@ -137,11 +116,10 @@ screenshots/chat_interface.png
 
 Create a `.env` file in the backend folder:
 
-```
-PORT=5000
-```
 
----
+PORT=5000
+
+
 
 ## 👨‍💻 Author
 
