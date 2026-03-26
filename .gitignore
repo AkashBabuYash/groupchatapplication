@@ -1,3 +1,5 @@
-echo ".env" >> .gitignore
-echo "node_modules" >> .gitignore
-echo "build" >> .gitignore
+node_modules/
+build/
+.env
+.DS_Store
+*.log
