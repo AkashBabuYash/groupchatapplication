@@ -1,0 +1,453 @@
+/* ─── Google Font ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+/* ─── Reset ───────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ─── Root Tokens ─────────────────────────────────────────── */
+:root {
+  --primary:        #6c3fe8;
+  --primary-2:      #a259ff;
+  --accent:         #ff6b6b;
+  --glass-bg:       rgba(255, 255, 255, 0.10);
+  --glass-border:   rgba(255, 255, 255, 0.22);
+  --text-main:      #ffffff;
+  --text-soft:      rgba(255, 255, 255, 0.70);
+  --shadow:         0 30px 80px rgba(0, 0, 0, 0.35);
+  --radius-card:    28px;
+  --radius-btn:     14px;
+  --card-padding-x: 40px;
+  --card-padding-y: 44px;
+}
+
+/* ─── Background ──────────────────────────────────────────── */
+.joinContainer {
+  min-height: 100vh;
+  min-height: 100dvh; /* dynamic viewport for mobile browsers */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 20% 20%, #3b1fa8 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, #a259ff 0%, transparent 55%),
+    radial-gradient(ellipse at 60% 10%, #ff6b6b44 0%, transparent 45%),
+    #0d0820;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(12px, 4vw, 24px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ─── Decorative Blobs ────────────────────────────────────── */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  animation: drift 10s ease-in-out infinite;
+}
+
+.blob1 {
+  width: clamp(200px, 55vw, 420px);
+  height: clamp(200px, 55vw, 420px);
+  background: rgba(108, 63, 232, 0.35);
+  top: -20%;
+  left: -10%;
+  animation-delay: 0s;
+}
+
+.blob2 {
+  width: clamp(160px, 42vw, 320px);
+  height: clamp(160px, 42vw, 320px);
+  background: rgba(162, 89, 255, 0.30);
+  bottom: -12%;
+  right: -8%;
+  animation-delay: -4s;
+}
+
+.blob3 {
+  width: clamp(100px, 26vw, 200px);
+  height: clamp(100px, 26vw, 200px);
+  background: rgba(255, 107, 107, 0.20);
+  top: 40%;
+  left: 60%;
+  animation-delay: -7s;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(20px, -30px) scale(1.05); }
+  66%       { transform: translate(-15px, 20px) scale(0.97); }
+}
+
+/* ─── Card ────────────────────────────────────────────────── */
+.joinBox {
+  width: min(420px, 100%);
+  padding: var(--card-padding-y) var(--card-padding-x) 36px;
+  border-radius: var(--radius-card);
+  text-align: center;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  animation: slideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* ─── Avatar Circle ───────────────────────────────────────── */
+.avatarWrapper {
+  position: relative;
+  width: clamp(72px, 18vw, 96px);
+  height: clamp(72px, 18vw, 96px);
+  margin: 0 auto 20px;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 0 0 5px rgba(108, 63, 232, 0.40),
+    0 10px 30px rgba(0, 0, 0, 0.40);
+  display: block;
+  animation: popIn 0.6s 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1);   }
+}
+
+/* Online indicator badge */
+.avatarBadge {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  font-size: clamp(11px, 3vw, 13px);
+  line-height: 1;
+  filter: drop-shadow(0 0 4px #00e676);
+}
+
+/* ─── Logo / Title ────────────────────────────────────────── */
+.logoSection {
+  margin-bottom: 22px;
+}
+
+.appTitle {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(20px, 6vw, 28px);
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.appTitle::after {
+  content: ' 💬';
+}
+
+.appSubtitle {
+  font-size: clamp(11px, 3vw, 13px);
+  color: var(--text-soft);
+  margin-top: 6px;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* ─── Section Heading ─────────────────────────────────────── */
+.heading {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(15px, 4.5vw, 18px);
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 16px;
+  letter-spacing: 0.2px;
+}
+
+/* ─── Input ───────────────────────────────────────────────── */
+.inputWrapper {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.joinInput {
+  width: 100%;
+  padding: 13px 15px 13px 42px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  outline: none;
+  font-size: clamp(13px, 3.5vw, 14px);
+  font-family: 'DM Sans', sans-serif;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  /* Prevent iOS zoom on focus (font-size must be >= 16px or use touch-action) */
+  touch-action: manipulation;
+}
+
+/* iOS zoom fix: bump font-size to 16px on small screens */
+@media (max-width: 480px) {
+  .joinInput {
+    font-size: 16px;
+  }
+}
+
+.joinInput::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.joinInput:focus {
+  border-color: var(--primary-2);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 3px rgba(162, 89, 255, 0.28);
+}
+
+/* ─── Join Button ─────────────────────────────────────────── */
+.joinButton {
+  width: 100%;
+  padding: clamp(12px, 3.5vw, 14px);
+  border: none;
+  border-radius: var(--radius-btn);
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: clamp(13px, 4vw, 15px);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(108, 63, 232, 0.45);
+  letter-spacing: 0.3px;
+  margin-bottom: 6px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.joinButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(108, 63, 232, 0.55);
+  filter: brightness(1.1);
+}
+
+.joinButton:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+/* Disable hover lift on touch devices to avoid sticky state */
+@media (hover: none) {
+  .joinButton:hover {
+    transform: none;
+    box-shadow: 0 8px 24px rgba(108, 63, 232, 0.45);
+    filter: none;
+  }
+}
+
+.btnArrow {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.joinButton:hover .btnArrow {
+  transform: translateX(4px);
+}
+
+/* ─── Divider ─────────────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 16px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.divider span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-soft);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ─── Feature Grid ────────────────────────────────────────── */
+.featureList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(7px, 2vw, 10px);
+  margin-bottom: 22px;
+}
+
+.featureItem {
+  font-size: clamp(11.5px, 3vw, 12.5px);
+  background: rgba(255, 255, 255, 0.08);
+  padding: clamp(8px, 2.5vw, 10px) clamp(10px, 3vw, 12px);
+  border-radius: 10px;
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.2s, border-color 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  text-align: left;
+}
+
+.featureItem:hover {
+  background: rgba(162, 89, 255, 0.22);
+  border-color: rgba(162, 89, 255, 0.45);
+  transform: translateY(-2px);
+}
+
+@media (hover: none) {
+  .featureItem:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.10);
+    transform: none;
+  }
+}
+
+.featureIcon {
+  font-size: clamp(14px, 4vw, 16px);
+  flex-shrink: 0;
+}
+
+/* ─── Footer ──────────────────────────────────────────────── */
+.joinFooter {
+  font-size: clamp(10.5px, 3vw, 11.5px);
+  color: var(--text-soft);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* ─── Large screens (≥ 600px) ─────────────────────────────── */
+@media (min-width: 600px) {
+  .joinBox {
+    width: 440px;
+  }
+}
+
+/* ─── Tablet (≤ 768px) ────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --card-padding-x: 32px;
+    --card-padding-y: 38px;
+    --radius-card: 24px;
+  }
+}
+
+/* ─── Mobile (≤ 480px) ────────────────────────────────────── */
+@media (max-width: 480px) {
+  :root {
+    --card-padding-x: 20px;
+    --card-padding-y: 28px;
+    --radius-card: 20px;
+  }
+
+  .joinBox {
+    width: 100%;
+  }
+
+  .featureList {
+    grid-template-columns: 1fr 1fr; /* keep 2-col on most phones */
+  }
+}
+
+/* ─── Very small phones (≤ 360px) ────────────────────────── */
+@media (max-width: 360px) {
+  :root {
+    --card-padding-x: 16px;
+    --card-padding-y: 24px;
+  }
+
+  .featureList {
+    grid-template-columns: 1fr; /* stack to single column */
+  }
+
+  .divider span {
+    letter-spacing: 1px;
+  }
+}
+
+/* ─── Landscape phone (short viewport) ───────────────────── */
+@media (max-height: 600px) and (orientation: landscape) {
+  .joinContainer {
+    align-items: flex-start;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .avatarWrapper {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 12px;
+  }
+
+  .logoSection {
+    margin-bottom: 14px;
+  }
+
+  .joinBox {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .featureList {
+    margin-bottom: 14px;
+  }
+
+  .divider {
+    margin: 14px 0 10px;
+  }
+}
+
+/* ─── Reduced motion ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .blob       { animation: none; }
+  .joinBox    { animation: none; }
+  .avatarImg  { animation: none; }
+
+  .joinButton,
+  .featureItem {
+    transition: none;
+  }
+}

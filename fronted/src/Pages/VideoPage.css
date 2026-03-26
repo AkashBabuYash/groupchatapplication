@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700&display=swap');
+
+.vp-container {
+  min-height: 100vh;
+  background: #0a0a0f;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Syne', sans-serif;
+  color: #e8e6f0;
+  padding: 0;
+}
+
+/* ── Header ── */
+.vp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  backdrop-filter: blur(10px);
+}
+
+.vp-room-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: #8b89a0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vp-room-badge strong {
+  color: #c4b5fd;
+}
+
+.vp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.vp-status {
+  font-size: 13px;
+  color: #8b89a0;
+  font-family: 'DM Mono', monospace;
+  transition: color 0.3s;
+}
+
+.vp-status.connected {
+  color: #34d399;
+}
+
+.vp-status.connected ~ .vp-dot {
+  background: #34d399;
+  animation: none;
+}
+
+/* ── Stage ── */
+.vp-stage {
+  flex: 1;
+  display: grid;
+  gap: 3px;
+  background: #0a0a0f;
+  min-height: 0;
+}
+
+.vp-stage.solo {
+  grid-template-columns: 1fr;
+}
+
+.vp-stage.dual {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ── Video wraps ── */
+.vp-video-wrap {
+  position: relative;
+  background: #111118;
+  overflow: hidden;
+}
+
+.vp-video-wrap.local {
+  border-left: 2px solid rgba(196, 181, 253, 0.15);
+}
+
+.vp-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  min-height: 300px;
+}
+
+.vp-label {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: rgba(255,255,255,0.5);
+  background: rgba(0,0,0,0.5);
+  padding: 3px 9px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ── Placeholder ── */
+.vp-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #111118 0%, #1a1828 100%);
+}
+
+.vp-avatar {
+  font-size: 52px;
+  opacity: 0.3;
+}
+
+.vp-placeholder p {
+  font-size: 14px;
+  color: #4b4966;
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── Cam off overlay ── */
+.vp-cam-off {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #0e0e18;
+}
+
+.vp-cam-off span {
+  font-size: 36px;
+  opacity: 0.4;
+}
+
+.vp-cam-off p {
+  font-size: 12px;
+  color: #4b4966;
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── Controls ── */
+.vp-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: rgba(255,255,255,0.02);
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.vp-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  border-radius: 14px;
+  color: #c4b5fd;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 72px;
+}
+
+.vp-btn:hover {
+  background: rgba(196, 181, 253, 0.1);
+  border-color: rgba(196, 181, 253, 0.3);
+  transform: translateY(-1px);
+}
+
+.vp-btn.active {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #f59e0b;
+}
+
+.vp-btn.end {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+.vp-btn.end:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.vp-btn span {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 600px) {
+  .vp-stage.dual {
+    grid-template-columns: 1fr;
+  }
+  .vp-video {
+    min-height: 200px;
+  }
+}
